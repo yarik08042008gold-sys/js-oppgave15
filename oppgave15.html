@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppgave 15</title>
+</head>
+<body>
+     <h1>Oppgave 15</h1>
+
+    <input id="elevNavn" placeholder="Navn">
+    <input id="elevAlder" placeholder="Alder">
+    <input id="elevKlasse" placeholder="Klasse">
+    <button onclick="opprettElev()">Opprett elev</button>
+
+    <p id="elevkort"></p>
+
+    <script>
+        function opprettElev() {
+            const elev = {
+                navn: document.querySelector("#elevNavn").value,
+                alder: document.querySelector("#elevAlder").value,
+                klasse: document.querySelector("#elevKlasse").value,
+
+                presenter: function() {
+                    return this.navn + " går i " + this.klasse +
+                    " og er " + this.alder + " år.";
+                }
+            };
+
+            const kort = document.querySelector("#elevkort");
+
+            kort.textContent =
+                "Navn: " + elev.navn +
+                " | Alder: " + elev.alder +
+                " | Klasse: " + elev.klasse +
+                " | " + elev.presenter();
+
+            kort.style.backgroundColor = "lightblue";
+            kort.style.padding = "15px";
+
+            console.log(elev);
+        }
+    </script>
+
+    <p>Se elevkort og console </p>
+
+    
+    
+</body>
+</html>
